@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javik Dancoin Simulator</title>
+    <link rel="stylesheet" href="Javik.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header class="header">
+        <div class="logo">💎 Javik Dancoin</div>
+        <button id="reset-button" class="reset-button">Сбросить прогресс</button>
+    </header>
+
+    <main class="container">
+        
+        <section class="top-section">
+            <div class="status-panel">
+                <h2 id="current-course">1 Dancoin = $100.00</h2>
+                <div id="course-change" class="change positive">▲ +0.00%</div>
+                <div class="balance-info">
+                    <p>USD Баланс: <span id="usd-balance" class="value">$10,000.00</span></p>
+                    <p>Dancoin Баланс: <span id="coin-balance" class="value">0.00 DC</span></p>
+                    <p>Средняя цена покупки: <span id="avg-price" class="value">$0.00</span></p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3>Курс Dancoin 🌐</h3>
+                <div id="chart-placeholder">
+                    <canvas id="dancoin-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bottom-section">
+            <div class="trade-panel">
+                <h3>Операции</h3>
+
+                <div class="trade-box buy">
+                    <h4>КУПИТЬ Dancoin</h4>
+                    <input type="number" id="buy-amount" placeholder="Сумма в USD" min="1" step="0.01">
+                    <p id="buy-info" class="info-text"></p>
+                    <button id="buy-button">Купить</button>
+                </div>
+
+                <div class="trade-box sell">
+                    <h4>ПРОДАТЬ Dancoin</h4>
+                    <input type="number" id="sell-amount" placeholder="Количество Dancoin" min="0.01" step="0.01">
+                    <p id="sell-info" class="info-text"></p>
+                    <button id="sell-button">Продать</button>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>История Сделок</h3>
+                <ul id="history-list">
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+    <div class="control-panel">
+        <button id="mode-bear" class="mode-button negative">Запустить спад (Медведь)</button>
+        <button id="mode-bull" class="mode-button positive">Запустить рост (Бык)</button>
+        <button id="mode-normal" class="mode-button">Нормальный режим</button>
+    </div>
+    <p>Ȓ̟͚͚͎̮̤̻͚̬̂̆̈ͮͣ͂o̟͚͚̬̮͚͎̤̻͂̑ͣ̂ͮ̆̈l̮͚̬͚̟͚͎̤̻͂̑̂̆̈ͣͮa͚̬͚̤̻̟͚͎̮ͮ̑̆̈ͣ̂͂n̤̻̮̟͚̬͚͎͚̆̈̂ͣͮ͂̑ N͚͚͎͚̬̟̤̻̮ͣ̂ͮ̑̆̈͂ȇ͚̬̤̻͚̮͚͎̟͂̂̆̈ͮͣg̟͚̬͚͚͎̤̻̮ͮ̆̈ͣ͂̂̑r͚̬͚̟̮͚͎̤̻ͣ̂͂̆̈̑ͮ⚠️ Это симулятор. Dancoin - вымышленная валюта. Только для обучения и развлечения.⚠️Ȓ̟͚͚͎̮̤̻͚̬̂̆̈ͮͣ͂o̟͚͚̬̮͚͎̤̻͂̑ͣ̂ͮ̆̈l̮͚̬͚̟͚͎̤̻͂̑̂̆̈ͣͮa͚̬͚̤̻̟͚͎̮ͮ̑̆̈ͣ̂͂n̤̻̮̟͚̬͚͎͚̆̈̂ͣͮ͂̑ N͚͚͎͚̬̟̤̻̮ͣ̂ͮ̑̆̈͂ȇ͚̬̤̻͚̮͚͎̟͂̂̆̈ͮͣg̟͚̬͚͚͎̤̻̮ͮ̆̈ͣ͂̂̑r͚̬͚̟̮͚͎̤̻ͣ̂͂̆̈̑ͮ</p>
+</footer>
+    <script src="Javik.js"></script>
+</body>
+</html>

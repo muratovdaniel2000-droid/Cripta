@@ -1,0 +1,227 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1; 
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('Фон\ \(1\).jpeg') no-repeat center center fixed;
+    background-size: cover;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+.header {
+    background-color: rgba(15, 15, 27, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #2e8b57;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.reset-button {
+    background-color: #cc0000;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.top-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.status-panel, .history-panel, .trade-panel, .chart-container {
+    background-color: rgba(34, 34, 59, 0.9);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.status-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#current-course {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    color: #4CAF50;
+}
+
+.change {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.positive { color: #2e8b57; }
+.negative { color: #ff4500; }
+
+.balance-info {
+    margin-top: 15px;
+    border-top: 1px solid #3b3b5b;
+    padding-top: 10px;
+}
+.balance-info p {
+    margin: 5px 0;
+}
+.balance-info .value {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.trade-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.trade-box {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 6px;
+}
+.buy { background-color: rgba(30, 58, 36, 0.7); border: 1px solid #2e8b57; }
+.sell { background-color: rgba(66, 30, 37, 0.7); border: 1px solid #ff4500; }
+
+input[type="number"] {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #555;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.buy button { background-color: #4CAF50; color: white; }
+.buy button:hover { background-color: #3e8e41; }
+
+.sell button { background-color: #ff4500; color: white; }
+.sell button:hover { background-color: #cc3700; }
+
+.info-text {
+    margin: 5px 0;
+    min-height: 20px;
+}
+.profit { color: #2e8b57; }
+.loss { color: #ff4500; }
+
+#history-list {
+    list-style: none;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+#history-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #3b3b5b;
+    font-size: 0.9em;
+}
+
+.footer {
+    background-color: rgba(15, 15, 27, 0.8);
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    color: #777;
+    font-size: 0.8em;
+}
+
+#chart-placeholder {
+    height: 90%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+}
+
+@media (max-width: 992px) {
+    .top-section, .bottom-section {
+        grid-template-columns: 1fr;
+    }
+}
+/* Добавьте это в конец Javik.css */
+
+.control-panel {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #3b3b5b;
+}
+
+.mode-button {
+    width: auto;
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    font-weight: normal;
+    transition: background-color 0.3s;
+}
+
+.mode-button:hover {
+    background-color: #777;
+}
+
+.mode-button.negative {
+    background-color: #ff4500;
+}
+.mode-button.positive {
+    background-color: #2e8b57;
+}
+
+/* Если кнопка активна */
+.mode-button.active {
+    border: 3px solid white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
